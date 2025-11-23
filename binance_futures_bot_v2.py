@@ -48,10 +48,23 @@ FUTURES_API_BASE = "https://fapi.binance.com/fapi/v1"
 FUTURES_EXCHANGE_INFO = f"{FUTURES_API_BASE}/exchangeInfo"
 FUTURES_PREMIUM_INDEX = f"{FUTURES_API_BASE}/premiumIndex"
 
+# Data directory setup
+# On Render, we use the mounted disk at /opt/render/project/src/data
+# Locally, we use the current directory
+RENDER_DATA_PATH = pathlib.Path("/opt/render/project/src/data")
+if RENDER_DATA_PATH.exists():
+    DATA_DIR = RENDER_DATA_PATH
+    if DEBUG:
+        print(f"[CONFIG] Using persistent data directory: {DATA_DIR}")
+else:
+    DATA_DIR = pathlib.Path(".")
+    if DEBUG:
+        print(f"[CONFIG] Using local data directory: {DATA_DIR}")
+
 # State file to track known symbols
-STATE_FILE = pathlib.Path("./known_futures_symbols.json")
+STATE_FILE = DATA_DIR / "known_futures_symbols.json"
 # State file to track balance
-BALANCE_FILE = pathlib.Path("./balance_state.json")
+BALANCE_FILE = DATA_DIR / "balance_state.json"
 
 # Session
 SESSION = requests.Session()
