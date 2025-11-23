@@ -1,0 +1,29 @@
+services:
+  - type: worker
+    name: binance-futures-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python binance_futures_bot_v2.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: INITIAL_CAPITAL
+        value: "100"
+      - key: LEVERAGE
+        value: "20"
+      - key: TAKE_PROFIT_PCT
+        value: "0.10"
+      - key: STOP_LOSS_PCT
+        value: "0.03"
+      - key: SIDE
+        value: "BUY"
+      - key: POLL_SECONDS
+        value: "120"
+    disk:
+      name: bot-state
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
